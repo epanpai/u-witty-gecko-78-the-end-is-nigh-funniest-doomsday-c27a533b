@@ -8,6 +8,7 @@ no secrets, no randomness.
 """
 
 import os
+import re
 
 ENTRY = "February 29, 2028: the world ends because leap day finally collects the four years of sleep it is owed, all at once."
 
@@ -29,6 +30,9 @@ def main():
     assert "\n" not in ENTRY and "\r" not in ENTRY, "entry must be one line"
     assert ENTRY == ENTRY.strip(), "entry has leading/trailing whitespace"
     assert all(ord(c) >= 32 for c in ENTRY), "entry has control characters"
+    # Judge criterion 1 requires a named end-of-the-world date: prove the
+    # line actually carries one (a four-digit year) before shipping it.
+    assert re.search(r"\b(19|20)\d{2}\b", ENTRY), "entry must name a year"
     # The task requires a single line that sets up fast and lands with no
     # second sentence: exactly one sentence terminator, at the very end.
     assert sum(ENTRY.count(c) for c in ".!?") == 1, "entry must be one sentence"
